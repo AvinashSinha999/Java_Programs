@@ -5,21 +5,35 @@ import java.util.Scanner;
 public class ReverseNumber {
     public static void main(String[] args) {
 
-        int out = 0;
+        int lastDigit = 0;
 
         Scanner sc = new Scanner(System.in);
 
         System.out.print("\nEnter the Number : ");
-        int num = sc.nextInt();
+        int number = sc.nextInt();
 
-        while (num > 0) {
+        while (number > 0) {
 
-            int rem = num % 10;
-            out = out * 10 + rem;
-            num = num / 10;
+            int reverseNumber = number % 10;
+
+            // Check the OverFlow
+            if (reverseNumber > Integer.MAX_VALUE / 10 || (reverseNumber == Integer.MAX_VALUE && lastDigit > 7)) {
+                System.out.println(0);
+                System.exit(0);
+            }
+
+            // Check the UnderFlow
+            if (reverseNumber < Integer.MIN_VALUE / 10 || (reverseNumber == Integer.MIN_VALUE && lastDigit < -8)) {
+                System.out.println(0);
+                System.exit(0);
+            }
+
+            lastDigit = lastDigit * 10 + reverseNumber;
+            number = number / 10;
 
         }
 
-        System.out.println("\nReverse Number is : " + out);
+        System.out.println("\nReverse Number is : " + lastDigit);
+
     }
 }
